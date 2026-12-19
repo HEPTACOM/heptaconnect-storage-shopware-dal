@@ -1,3 +1,6 @@
+includes:
+	# ignores that depend on the PHP version PHPStan runs on
+	- phpstan-php-version.php
 rules:
 	- Heptacom\HeptaConnect\DevOps\PhpStan\Rule\ContractsHaveDocumentationRule
 	- Heptacom\HeptaConnect\DevOps\PhpStan\Rule\DoNotUseGlobBraceRule
@@ -15,3 +18,20 @@ parameters:
 	tmpDir: ../.build/phpstan/
 	scanDirectories:
 		- ../vendor/
+	ignoreErrors:
+		-
+			# the class names in the database are the ones the storage wrote from class-strings
+			message: '#expects class-string<[^>]+>, string given\.$#'
+			path: ../src/
+		-
+			# the class names in the database are the ones the storage wrote from class-strings
+			message: '#^Method Heptacom\\HeptaConnect\\Storage\\ShopwareDal\\Action\\PortalExtension\\PortalExtensionSwitchActive::toggle\(\) should return array<class-string<#'
+			path: ../src/Action/PortalExtension/PortalExtensionSwitchActive.php
+		-
+			# jobs stored in the serialized formats stay readable, until the formats are removed
+			message: '#^Fetching deprecated class constant FORMAT_SERIALIZED(_GZPRESS)? of class Heptacom\\HeptaConnect\\Storage\\ShopwareDal\\Action\\Job\\JobGet:#'
+			path: ../src/Action/Job/JobGet.php
+		-
+			# the actions stay extendable in 0.9, as making them final would break code that extends them
+			message: '#^Class ''Heptacom\\HeptaConnect\\Storage\\ShopwareDal\\Action\\PortalNodeAlias\\PortalNodeAlias(Overview|Set)'' implements an interface must be final or abstract$#'
+			path: ../src/Action/PortalNodeAlias/
