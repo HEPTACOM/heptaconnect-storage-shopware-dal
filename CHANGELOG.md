@@ -23,6 +23,8 @@ The version numbers are structured like `GENERATION.MAJOR.MINOR.PATCH`:
 
 ### Fixed
 
+- Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\Route\RouteGet` to return no capabilities for a route without capabilities instead of an empty capability name
+
 ### Security
 
 ## [0.9.1.3] - 2026-05-26

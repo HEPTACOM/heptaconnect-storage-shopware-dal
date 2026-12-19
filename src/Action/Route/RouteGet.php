@@ -133,7 +133,7 @@ final class RouteGet implements RouteGetActionInterface
                 new PortalNodeStorageKey(Id::toHex((string) $row['target_portal_node_id'])),
                 /* @phpstan-ignore-next-line */
                 (string) $row['entity_type_name'],
-                \explode(',', (string) $row['capability_name'])
+                \array_values(\array_filter(\explode(',', (string) $row['capability_name']), static fn (string $capability): bool => $capability !== ''))
             )
         );
     }
