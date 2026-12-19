@@ -15,6 +15,7 @@ The version numbers are structured like `GENERATION.MAJOR.MINOR.PATCH`:
 
 ### Added
 
+- Add composer dependency `psr/log`, as the storage uses it directly
 - Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd` as implementation of `\Heptacom\HeptaConnect\Storage\Base\Contract\Action\RouteCapability\RouteCapabilityAddActionInterface` to add capabilities to existing routes
 - Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd::ROUTE_LOOKUP_QUERY` as `d38f49b9-4748-4b77-9ca9-b15913c0cd78` to identify a query used for looking up the routes to add capabilities to
 - Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd::ASSIGNMENT_LOOKUP_QUERY` as `1eda9a55-b429-470c-bac8-daadbdd0d46c` to identify a query used for looking up the capabilities the routes already have
