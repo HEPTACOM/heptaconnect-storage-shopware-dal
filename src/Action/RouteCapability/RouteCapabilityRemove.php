@@ -67,7 +67,11 @@ final class RouteCapabilityRemove implements RouteCapabilityRemoveActionInterfac
             }
         }
 
-        // a capability that is not known to the storage can not be assigned to a route, so there is nothing to remove
+        // Removing a capability is idempotent: a capability the route does not have is ignored, as the interface
+        // documents, just like deleting portal node storage keys that are not stored. That includes a capability name
+        // the storage does not know: RouteCapabilityAdd refuses such a name, so no route can have it, and asking to
+        // remove it is no error. An unknown route is an error though, as in RouteDelete, since the caller then refers
+        // to something that does not exist rather than to a state that is already reached.
         $capabilityIds = $this->routeCapabilities->getIdsForNames(\array_merge([], ...$capabilities));
 
         try {
