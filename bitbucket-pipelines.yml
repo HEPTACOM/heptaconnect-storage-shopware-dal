@@ -53,7 +53,7 @@ definitions:
                     - setup-vendor.sh
                 script:
                     - make clean
-                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer composer-repository
+                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer dev-ops/composer-repository
                     - COMPOSER_EXTRA_ARGS=-vvv make -e vendor
                     - make .build
                     - mv vendor .build/vendor-high
@@ -67,7 +67,7 @@ definitions:
                     - setup-vendor.sh
                 script:
                     - make clean
-                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer composer-repository
+                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer dev-ops/composer-repository
                     - composer update --prefer-lowest --prefer-stable
                     - COMPOSER_EXTRA_ARGS=-vvv make -e vendor
                     - make .build
@@ -79,7 +79,7 @@ definitions:
                 name: Install (8.0 + High dependencies)
                 script:
                     - make clean
-                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer composer-repository
+                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer dev-ops/composer-repository
                     - COMPOSER_EXTRA_ARGS=-vvv make -e vendor
                     - make .build
                     - mv vendor .build/vendor-high-80
@@ -90,7 +90,7 @@ definitions:
                 name: Install (8.0 + Low dependencies)
                 script:
                     - make clean
-                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer composer-repository
+                    - GLOBAL_REPOSITORIES_DIR=`pwd`/.build/private-composer dev-ops/composer-repository
                     - COMPOSER_EXTRA_ARGS=-vvv make -e vendor
                     - make .build
                     - mv vendor .build/vendor-low-80
