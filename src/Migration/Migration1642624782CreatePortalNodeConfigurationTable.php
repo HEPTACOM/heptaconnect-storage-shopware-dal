@@ -95,7 +95,7 @@ SQL;
                     throw new \RuntimeException('Cannot read and process JSON in configuration', 1642937283, $e);
                 }
 
-                $portalNodeKey = \mb_substr($configurationKey, \mb_strlen('heptacom.heptaConnect.portalNodeConfiguration.'));
+                $portalNodeKey = \substr($configurationKey, \strlen('heptacom.heptaConnect.portalNodeConfiguration.'));
                 $portalNodeId = Id::toBinary($portalNodeKey);
 
                 if (!\is_array($json)) {
