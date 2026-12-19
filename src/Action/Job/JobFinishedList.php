@@ -32,8 +32,11 @@ final class JobFinishedList implements JobListFinishedActionInterface
 
     public function list(): iterable
     {
+        /** @var iterable<string> $ids */
+        $ids = $this->iterator->iterateColumn($this->getBuilderCached());
+
         return \iterable_map(
-            Id::toHexIterable($this->iterator->iterateColumn($this->getBuilderCached())),
+            Id::toHexIterable($ids),
             static fn (string $id) => new JobListFinishedResult(new JobStorageKey($id))
         );
     }

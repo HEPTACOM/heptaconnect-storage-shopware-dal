@@ -15,7 +15,13 @@ abstract class Id
 
     public static function toBinary(string $hex): string
     {
-        return \hex2bin($hex);
+        $binary = \hex2bin($hex);
+
+        if ($binary === false) {
+            throw new \InvalidArgumentException('The value is no hexadecimal id: ' . $hex);
+        }
+
+        return $binary;
     }
 
     /**

@@ -76,7 +76,10 @@ class WebHttpHandlerPathAccessor
                 $foundIds[$nonMatchingKey] = $nonMatchingHexes[$nonMatchingKey];
             }
 
-            foreach (Id::toHexIterable($builder->iterateColumn()) as $typeId) {
+            /** @var iterable<string> $foundBinaryIds */
+            $foundBinaryIds = $builder->iterateColumn();
+
+            foreach (Id::toHexIterable($foundBinaryIds) as $typeId) {
                 $path = $flippedNonMatchingHexes[$typeId];
                 $foundIds[$path] = $typeId;
 

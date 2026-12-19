@@ -52,13 +52,21 @@ class PortalNodeAliasSet implements PortalNodeAliasSetActionInterface
             return;
         }
 
-        $matches = $this->portalNodeAliasAccessor->getIdsByAliases(\array_values(\array_filter(\array_filter($updates, 'is_string'), 'strlen')));
+        $aliases = [];
+
+        foreach ($updates as $updateAlias) {
+            if ($updateAlias !== null) {
+                $aliases[] = $updateAlias;
+            }
+        }
+
+        $matches = $this->portalNodeAliasAccessor->getIdsByAliases($aliases);
 
         if ($matches !== []) {
             foreach ($matches as $match) {
-                foreach ($payloads as $payload) {
-                    if ($payload->getAlias() === $match) {
-                        throw new InvalidCreatePayloadException($payload, 1645446810);
+                foreach ($payloads as $conflictingPayload) {
+                    if ($conflictingPayload->getAlias() === $match) {
+                        throw new InvalidCreatePayloadException($conflictingPayload, 1645446810);
                     }
                 }
             }

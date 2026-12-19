@@ -46,12 +46,17 @@ class QueryIterator
      */
     public function fetchRow(QueryBuilder $query): ?array
     {
-        return $this->getExecuteStatement($query)->fetchAssociative() ?: null;
+        /** @var array<string, string|null>|false $row */
+        $row = $this->getExecuteStatement($query)->fetchAssociative();
+
+        return $row === false ? null : $row;
     }
 
     public function fetchColumn(QueryBuilder $query): ?string
     {
-        return $this->getExecuteStatement($query)->fetchOne() ?: null;
+        $value = $this->getExecuteStatement($query)->fetchOne();
+
+        return $value === false || $value === null || $value === '' || $value === '0' ? null : (string) $value;
     }
 
     public function fetchSingleValue(QueryBuilder $query): ?string
@@ -118,14 +123,17 @@ class QueryIterator
 
         $initOffset = $query->getFirstResult();
         $initLimit = $query->getMaxResults();
-        $rowIndexer = $this->createRowIndexer();
+        $rowId = 0;
 
         if ($initLimit === null) {
             $query->setMaxResults($safeFetchSize);
 
             do {
                 $rows = $fetchRow($query);
-                yield from $rowIndexer($rows);
+
+                foreach ($rows as $row) {
+                    yield $rowId++ => $row;
+                }
 
                 $query->setFirstResult($query->getFirstResult() + $safeFetchSize);
             } while ($rows !== [] && \count($rows) >= $safeFetchSize);
@@ -139,7 +147,10 @@ class QueryIterator
                 $rows = $fetchRow($query);
                 $rowCount = \count($rows);
                 $rowsLeft -= $rowCount;
-                yield from $rowIndexer($rows);
+
+                foreach ($rows as $row) {
+                    yield $rowId++ => $row;
+                }
 
                 $query->setFirstResult($query->getFirstResult() + $rowCount);
                 $query->setMaxResults(\min($rowCount, $rowsLeft));
@@ -159,19 +170,5 @@ class QueryIterator
         }
 
         return $statement;
-    }
-
-    /**
-     * @return callable(array): iterable<int, array>
-     */
-    private function createRowIndexer(): callable
-    {
-        $rowId = 0;
-
-        return static function (array $rows) use (&$rowId): iterable {
-            foreach ($rows as $row) {
-                yield $rowId++ => $row;
-            }
-        };
     }
 }

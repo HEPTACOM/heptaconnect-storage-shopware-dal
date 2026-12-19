@@ -169,7 +169,6 @@ final class IdentityRedirectOverview implements IdentityRedirectOverviewActionIn
                 new PortalNodeStorageKey(Id::toHex((string) $row['target_portal_node_id'])),
                 (string) $row['identity_redirect_target_external_id'],
                 (string) $row['entity_type_type'],
-                /* @phpstan-ignore-next-line */
                 DateTime::fromStorage((string) $row['created_at'])
             )
         );

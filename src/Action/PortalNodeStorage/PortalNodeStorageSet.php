@@ -100,8 +100,10 @@ final class PortalNodeStorageSet implements PortalNodeStorageSetActionInterface
 
                 // TODO batch
                 foreach ($instructions as $storageKey => $instruction) {
-                    if ($keysToUpdate[$storageKey]['update'] ?? false) {
-                        $condition = ['id' => $keysToUpdate[$storageKey]['id']];
+                    $storageId = $keysToUpdate[$storageKey]['id'] ?? null;
+
+                    if (($keysToUpdate[$storageKey]['update'] ?? false) && $storageId !== null) {
+                        $condition = ['id' => $storageId];
                         unset($instruction['portal_node_id'], $instruction['`key`'], $instruction['created_at']);
 
                         $this->connection->update('heptaconnect_portal_node_storage', $instruction, $condition, [

@@ -51,7 +51,7 @@ class JobTypeAccessor
             $typeIds = [];
 
             foreach ($builder->iterateRows() as $row) {
-                $typeIds[$row['type']] = Id::toHex($row['id']);
+                $typeIds[$row['type']] = Id::toHex((string) $row['id']);
             }
 
             $inserts = [];

@@ -6,6 +6,7 @@ namespace Heptacom\HeptaConnect\Storage\ShopwareDal;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
+use Heptacom\HeptaConnect\Dataset\Base\Contract\DatasetEntityContract;
 use Heptacom\HeptaConnect\Storage\Base\Exception\CreateException;
 use Heptacom\HeptaConnect\Storage\ShopwareDal\Support\DateTime;
 use Heptacom\HeptaConnect\Storage\ShopwareDal\Support\Id;
@@ -17,6 +18,9 @@ class EntityTypeAccessor
 
     public const LOOKUP_QUERY = '992a88ac-a232-4d99-b1cc-4165da81ba77';
 
+    /**
+     * @var array<class-string<DatasetEntityContract>, string>
+     */
     private array $entityTypeIds = [];
 
     private Connection $connection;
@@ -95,7 +99,7 @@ class EntityTypeAccessor
         $result = [];
 
         foreach ($queryBuilder->iterateRows() as $row) {
-            $result[$row['type_type']] = Id::toHex($row['type_id']);
+            $result[$row['type_type']] = Id::toHex((string) $row['type_id']);
         }
 
         return $result;

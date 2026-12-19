@@ -33,6 +33,7 @@ The version numbers are structured like `GENERATION.MAJOR.MINOR.PATCH`:
 - Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\Route\RouteGet` to return no capabilities for a route without capabilities instead of an empty capability name
 - Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Support\Id::toBinaryIterable` to pass the ids to `iterable_map` before the callback, instead of failing on the swapped arguments
 - Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\PortalNodeConfiguration\PortalNodeConfigurationGet` to pass `JSON_THROW_ON_ERROR` as flag to `json_decode` instead of as depth, so invalid JSON fails with its `\Heptacom\HeptaConnect\Storage\Base\Exception\ReadException`
+- Fail `\Heptacom\HeptaConnect\Storage\ShopwareDal\Support\Id::toBinary` and `\Heptacom\HeptaConnect\Storage\ShopwareDal\Support\DateTime::fromStorage` with an `\InvalidArgumentException` naming the value, when it is no hexadecimal id or no date of the storage, instead of a `\TypeError`
 
 ### Security
 

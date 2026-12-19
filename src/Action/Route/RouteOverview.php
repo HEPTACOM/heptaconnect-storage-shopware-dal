@@ -82,15 +82,11 @@ final class RouteOverview implements RouteOverviewActionInterface
             $builder->iterateRows(),
             static fn (array $row): RouteOverviewResult => new RouteOverviewResult(
                 new RouteStorageKey(Id::toHex((string) $row['id'])),
-                /* @phpstan-ignore-next-line */
                 (string) $row['entity_type_name'],
                 new PortalNodeStorageKey(Id::toHex((string) $row['source_portal_node_id'])),
-                /* @phpstan-ignore-next-line */
                 (string) $row['source_portal_node_class'],
                 new PortalNodeStorageKey(Id::toHex((string) $row['target_portal_node_id'])),
-                /* @phpstan-ignore-next-line */
                 (string) $row['target_portal_node_class'],
-                /* @phpstan-ignore-next-line */
                 DateTime::fromStorage((string) $row['ct']),
                 \explode(',', (string) $row['capability_name'])
             )

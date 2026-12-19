@@ -61,16 +61,15 @@ SQL;
     private function migrateAlias(Connection $connection): void
     {
         $queryBuilderSelect = $connection->createQueryBuilder();
-        $migrateableAlias = $queryBuilderSelect
+        $queryBuilderSelect
             ->select([
                 'original',
                 'alias',
             ])
             ->from('heptaconnect_bridge_key_alias')
             ->where($queryBuilderSelect->expr()->like('original', ':prefix'))
-            ->setParameter(':prefix', 'PortalNode:%')
-            ->execute()
-            ->fetchAllAssociative();
+            ->setParameter(':prefix', 'PortalNode:%');
+        $migrateableAlias = $connection->fetchAllAssociative($queryBuilderSelect->getSQL(), $queryBuilderSelect->getParameters());
 
         $queryBuilderUpdate = $connection->createQueryBuilder();
         $queryBuilderUpdate->update('heptaconnect_portal_node')

@@ -70,7 +70,7 @@ abstract class PortalExtensionSwitchActive implements LoggerAwareInterface
             $existingExtensions[] = $className;
 
             if (((int) $existingExtension['active']) === $this->getTargetActiveState()) {
-                $pass[Id::toHex($existingExtension['id'])] = $className;
+                $pass[Id::toHex((string) $existingExtension['id'])] = $className;
             } else {
                 $updates[] = [
                     'id' => $existingExtension['id'],
@@ -116,7 +116,7 @@ abstract class PortalExtensionSwitchActive implements LoggerAwareInterface
 
             if ($affected === \count($updates)) {
                 foreach ($updates as $updatePayload) {
-                    $pass[Id::toHex($updatePayload['id'])] = $updatePayload['class_name'];
+                    $pass[Id::toHex((string) $updatePayload['id'])] = $updatePayload['class_name'];
                 }
             } else {
                 $existingExtensions = $this->getSelectByIdQueryBuilder()
@@ -125,7 +125,7 @@ abstract class PortalExtensionSwitchActive implements LoggerAwareInterface
 
                 foreach ($existingExtensions as $existingExtension) {
                     if (((int) $existingExtension['active']) === $this->getTargetActiveState()) {
-                        $pass[Id::toHex($existingExtension['id'])] = $existingExtension['class_name'];
+                        $pass[Id::toHex((string) $existingExtension['id'])] = $existingExtension['class_name'];
                     }
                 }
             }

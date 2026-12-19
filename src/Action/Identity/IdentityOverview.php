@@ -135,7 +135,6 @@ final class IdentityOverview implements IdentityOverviewActionInterface
                 new MappingNodeStorageKey(Id::toHex((string) $row['mapping_node_id'])),
                 (string) $row['mapping_external_id'],
                 (string) $row['entity_type_type'],
-                /* @phpstan-ignore-next-line */
                 DateTime::fromStorage((string) $row['created_at'])
             )
         );

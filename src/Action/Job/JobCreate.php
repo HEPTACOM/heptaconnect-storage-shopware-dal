@@ -216,7 +216,7 @@ final class JobCreate implements JobCreateActionInterface
         $rows = [];
 
         foreach ($builder->iterateRows() as $row) {
-            $rows[$row['checksum']] = $row['id'];
+            $rows[(string) $row['checksum']] = (string) $row['id'];
         }
 
         return $rows;

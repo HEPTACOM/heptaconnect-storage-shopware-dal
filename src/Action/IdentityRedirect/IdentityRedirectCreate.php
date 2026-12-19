@@ -65,10 +65,10 @@ final class IdentityRedirectCreate implements IdentityRedirectCreateActionInterf
 
         foreach ($entityTypes as $entityType) {
             if (!\array_key_exists($entityType, $entityTypeIds)) {
-                /** @var IdentityRedirectCreatePayload $payload */
-                foreach ($payloads as $payload) {
-                    if ($payload->getEntityType() === $entityType) {
-                        throw new InvalidCreatePayloadException($payload, 1673722280);
+                /** @var IdentityRedirectCreatePayload $invalidPayload */
+                foreach ($payloads as $invalidPayload) {
+                    if ($invalidPayload->getEntityType() === $entityType) {
+                        throw new InvalidCreatePayloadException($invalidPayload, 1673722280);
                     }
                 }
             }
