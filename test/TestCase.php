@@ -13,6 +13,11 @@ use Shopware\Core\System\Language\CachedLanguageLoader;
 
 abstract class TestCase extends BaseTestCase
 {
+    /**
+     * Below this estimate of rows, MySQL may scan a table instead of using an index, as the scan is cheaper.
+     */
+    private const SMALL_TABLE_ROW_ESTIMATE = 10;
+
     protected bool $setupKernel = true;
 
     protected bool $setupQueryTracking = true;
@@ -258,6 +263,16 @@ abstract class TestCase extends BaseTestCase
 
                 // primary keys are unique, so a search in an index or in the index would both work by "using where"
                 if ($type === 'all' && \strpos($extra, 'using where') !== false && $explanation['possible_keys'] === 'PRIMARY') {
+                    continue;
+                }
+
+                $possibleKeys = $explanation['possible_keys'] ?? null;
+
+                if ($type === 'all'
+                    && \is_string($possibleKeys)
+                    && $possibleKeys !== ''
+                    && (int) ($explanation['rows'] ?? 0) < self::SMALL_TABLE_ROW_ESTIMATE
+                ) {
                     continue;
                 }
 
