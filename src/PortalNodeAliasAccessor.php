@@ -14,6 +14,9 @@ class PortalNodeAliasAccessor
 
     public const ALIAS_LOOKUP_QUERY = '81bd204c-97c0-4259-bf82-8b835f2f0237';
 
+    /**
+     * @var array<string, string>
+     */
     private array $known = [];
 
     private QueryFactory $queryFactory;
@@ -50,7 +53,7 @@ class PortalNodeAliasAccessor
             $aliasedIds = [];
 
             foreach ($builder->iterateRows() as $row) {
-                $aliasedIds[Id::toHex($row['id'])] = $row['alias'];
+                $aliasedIds[Id::toHex((string) $row['id'])] = (string) $row['alias'];
             }
 
             $this->known = \array_merge($this->known, $aliasedIds);
@@ -86,12 +89,21 @@ class PortalNodeAliasAccessor
             $aliasedIds = [];
 
             foreach ($builder->iterateRows() as $row) {
-                $aliasedIds[Id::toHex($row['id'])] = $row['alias'];
+                $aliasedIds[Id::toHex((string) $row['id'])] = (string) $row['alias'];
             }
 
             $this->known = \array_merge($this->known, $aliasedIds);
         }
 
-        return \array_intersect_key(\array_flip($this->known), \array_fill_keys($aliases, true));
+        $wantedAliases = \array_fill_keys($aliases, true);
+        $result = [];
+
+        foreach ($this->known as $id => $alias) {
+            if (isset($wantedAliases[$alias])) {
+                $result[$alias] = $id;
+            }
+        }
+
+        return $result;
     }
 }

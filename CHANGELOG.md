@@ -15,6 +15,7 @@ The version numbers are structured like `GENERATION.MAJOR.MINOR.PATCH`:
 
 ### Added
 
+- Add composer dependency `psr/log`, as the storage uses it directly
 - Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd` as implementation of `\Heptacom\HeptaConnect\Storage\Base\Contract\Action\RouteCapability\RouteCapabilityAddActionInterface` to add capabilities to existing routes
 - Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd::ROUTE_LOOKUP_QUERY` as `d38f49b9-4748-4b77-9ca9-b15913c0cd78` to identify a query used for looking up the routes to add capabilities to
 - Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd::ASSIGNMENT_LOOKUP_QUERY` as `1eda9a55-b429-470c-bac8-daadbdd0d46c` to identify a query used for looking up the capabilities the routes already have
@@ -31,6 +32,9 @@ The version numbers are structured like `GENERATION.MAJOR.MINOR.PATCH`:
 ### Fixed
 
 - Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\Route\RouteGet` to return no capabilities for a route without capabilities instead of an empty capability name
+- Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Support\Id::toBinaryIterable` to pass the ids to `iterable_map` before the callback, instead of failing on the swapped arguments
+- Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\PortalNodeConfiguration\PortalNodeConfigurationGet` to pass `JSON_THROW_ON_ERROR` as flag to `json_decode` instead of as depth, so invalid JSON fails with its `\Heptacom\HeptaConnect\Storage\Base\Exception\ReadException`
+- Fail `\Heptacom\HeptaConnect\Storage\ShopwareDal\Support\Id::toBinary` and `\Heptacom\HeptaConnect\Storage\ShopwareDal\Support\DateTime::fromStorage` with an `\InvalidArgumentException` naming the value, when it is no hexadecimal id or no date of the storage, instead of a `\TypeError`
 
 ### Security
 

@@ -140,7 +140,7 @@ final class IdentityPersist implements IdentityPersistActionInterface
                 continue;
             }
 
-            $mappingNodeKey = $createMapping->getMappingNodeKey() ?? null;
+            $mappingNodeKey = $createMapping->getMappingNodeKey();
 
             if (!$mappingNodeKey instanceof MappingNodeStorageKey) {
                 throw new InvalidCreatePayloadException($createMapping, 1643149115, new UnsupportedStorageKeyException(\get_class($mappingNodeKey)));
@@ -205,8 +205,8 @@ final class IdentityPersist implements IdentityPersistActionInterface
         $builder->setParameter('mappingNodeIds', Id::toBinaryList(\array_keys($mappingNodes)), Connection::PARAM_STR_ARRAY);
 
         foreach ($builder->iterateRows() as $mapping) {
-            $mappingId = Id::toHex($mapping['mapping_id']);
-            $mappingNodeId = Id::toHex($mapping['mapping_node_id']);
+            $mappingId = Id::toHex((string) $mapping['mapping_id']);
+            $mappingNodeId = Id::toHex((string) $mapping['mapping_node_id']);
             $externalId = $mappingNodes[$mappingNodeId] ?? null;
 
             if (!\is_string($externalId)) {
@@ -275,8 +275,8 @@ final class IdentityPersist implements IdentityPersistActionInterface
         $builder->setParameter('mappingNodeIds', Id::toBinaryList(\array_keys($mappingNodeIds)), Connection::PARAM_STR_ARRAY);
 
         foreach ($builder->iterateRows() as $mapping) {
-            $mappingId = Id::toHex($mapping['mapping_id']);
-            $mappingNodeId = Id::toHex($mapping['mapping_node_id']);
+            $mappingId = Id::toHex((string) $mapping['mapping_id']);
+            $mappingNodeId = Id::toHex((string) $mapping['mapping_node_id']);
 
             unset($mappingNodeIds[$mappingNodeId]);
 
@@ -357,9 +357,9 @@ final class IdentityPersist implements IdentityPersistActionInterface
         $mappingNodesToMerge = [];
 
         foreach ($queryBuilder->iterateRows() as $row) {
-            $intoMappingNodeId = Id::toHex($row['mappingNodeId']);
-            $externalId = $row['externalId'];
-            $typeId = Id::toHex($row['typeId']);
+            $intoMappingNodeId = Id::toHex((string) $row['mappingNodeId']);
+            $externalId = (string) $row['externalId'];
+            $typeId = Id::toHex((string) $row['typeId']);
 
             if (isset($changedMappings[$intoMappingNodeId])
                 && !isset($changedMappings[$intoMappingNodeId][$externalId])) {
@@ -426,7 +426,7 @@ final class IdentityPersist implements IdentityPersistActionInterface
         $types = [];
 
         foreach ($queryBuilder->iterateRows() as $row) {
-            $types[Id::toHex($row['mappingNodeId'])] = Id::toHex($row['typeId']);
+            $types[Id::toHex((string) $row['mappingNodeId'])] = Id::toHex((string) $row['typeId']);
         }
 
         return $types;

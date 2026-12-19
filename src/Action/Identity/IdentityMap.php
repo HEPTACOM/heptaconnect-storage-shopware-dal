@@ -61,6 +61,7 @@ final class IdentityMap implements IdentityMapActionInterface
 
         $portalNodeId = $portalNodeKey->getUuid();
         $datasetEntities = \iterable_to_array($payload->getEntityCollection());
+        /** @var array<class-string<DatasetEntityContract>> $neededTypes */
         $neededTypes = \array_map('get_class', $datasetEntities);
         $typeIds = $this->entityTypeAccessor->getIdsForTypes($neededTypes);
 
@@ -133,7 +134,7 @@ final class IdentityMap implements IdentityMapActionInterface
                 $mappingNodeKey = \array_shift($mappingNodeKeys);
 
                 if (!$mappingNodeKey instanceof MappingNodeStorageKey) {
-                    throw new UnsupportedStorageKeyException(\get_class($mappingNodeKey));
+                    throw new UnsupportedStorageKeyException($mappingNodeKey === null ? 'null' : \get_class($mappingNodeKey));
                 }
 
                 $mappingNodeId = $mappingNodeKey->getUuid();
@@ -232,7 +233,7 @@ final class IdentityMap implements IdentityMapActionInterface
         }
 
         foreach ($filtersByType as $typeId => $externalIds) {
-            $builder->setParameter('typeId', Id::toBinary($typeId), Types::BINARY);
+            $builder->setParameter('typeId', Id::toBinary((string) $typeId), Types::BINARY);
             $builder->setParameter('portalNodeId', Id::toBinary($portalNodeId), Types::BINARY);
             $builder->setParameter('externalIds', \array_map('strval', \array_keys($externalIds)), Connection::PARAM_STR_ARRAY);
 

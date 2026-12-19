@@ -78,9 +78,7 @@ final class PortalNodeOverview implements PortalNodeOverviewActionInterface
             $builder->iterateRows(),
             static fn (array $row): PortalNodeOverviewResult => new PortalNodeOverviewResult(
                 new PortalNodeStorageKey(Id::toHex((string) $row['id'])),
-                /* @phpstan-ignore-next-line */
                 (string) $row['portal_node_class_name'],
-                /* @phpstan-ignore-next-line */
                 DateTime::fromStorage((string) $row['created_at']),
             )
         );

@@ -6,6 +6,7 @@ namespace Heptacom\HeptaConnect\Storage\ShopwareDal\Action\IdentityError;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Types\Types;
+use Heptacom\HeptaConnect\Dataset\Base\Contract\DatasetEntityContract;
 use Heptacom\HeptaConnect\Portal\Base\StorageKey\Contract\IdentityErrorKeyInterface;
 use Heptacom\HeptaConnect\Storage\Base\Action\IdentityError\Create\IdentityErrorCreatePayload;
 use Heptacom\HeptaConnect\Storage\Base\Action\IdentityError\Create\IdentityErrorCreatePayloads;
@@ -103,7 +104,7 @@ final class IdentityErrorCreate implements IdentityErrorCreateActionInterface
             ));
 
             foreach ($throwables as $exception) {
-                $key = \array_shift($keys) ?: null;
+                $key = \array_shift($keys);
 
                 if (!$key instanceof IdentityErrorStorageKey) {
                     throw new UnsupportedStorageKeyException($key === null ? 'null' : \get_class($key));
@@ -176,7 +177,7 @@ final class IdentityErrorCreate implements IdentityErrorCreateActionInterface
         $builder->andWhere($builder->expr()->in('mapping.external_id', ':externalIds'));
 
         $result = [];
-        /** @var string[] $allUsedEntityTypes */
+        /** @var array<class-string<DatasetEntityContract>> $allUsedEntityTypes */
         $allUsedEntityTypes = \array_merge([], ...\array_values(\array_map('array_keys', $lookups)));
         $entityTypeIds = Id::toBinaryList($this->entityTypeAccessor->getIdsForTypes($allUsedEntityTypes));
 

@@ -138,6 +138,9 @@ final class JobGet implements JobGetActionInterface
         );
     }
 
+    /**
+     * @param mixed $payload
+     */
     private function unserializePayload($payload, string $format): ?array
     {
         if (!\is_string($payload)) {
@@ -149,7 +152,13 @@ final class JobGet implements JobGetActionInterface
         }
 
         if ($format === self::FORMAT_SERIALIZED_GZPRESS) {
-            return (array) \unserialize(\gzuncompress($payload));
+            $uncompressed = \gzuncompress($payload);
+
+            if ($uncompressed === false) {
+                return null;
+            }
+
+            return (array) \unserialize($uncompressed);
         }
 
         return (array) $payload;

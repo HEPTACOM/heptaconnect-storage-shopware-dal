@@ -47,8 +47,11 @@ final class ReceptionRouteList implements ReceptionRouteListActionInterface
         $builder->setParameter('type', $criteria->getEntityType());
         $builder->setParameter('capability', RouteCapability::RECEPTION);
 
+        /** @var iterable<string> $ids */
+        $ids = $this->iterator->iterateColumn($builder);
+
         return \iterable_map(
-            Id::toHexIterable($this->iterator->iterateColumn($builder)),
+            Id::toHexIterable($ids),
             static fn (string $id) => new ReceptionRouteListResult(new RouteStorageKey($id))
         );
     }

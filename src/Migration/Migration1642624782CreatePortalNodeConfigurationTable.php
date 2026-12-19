@@ -70,15 +70,14 @@ SQL;
     private function migrateConfiguration(Connection $connection): void
     {
         $select = $connection->createQueryBuilder();
-        $migrateableConfiguration = $select->from('system_config')
+        $select->from('system_config')
             ->select([
                 'configuration_key',
                 'configuration_value',
             ])
             ->where($select->expr()->like('configuration_key', ':pattern'))
-            ->setParameter('pattern', 'heptacom.heptaConnect.portalNodeConfiguration.%')
-            ->execute()
-            ->fetchAllAssociative();
+            ->setParameter('pattern', 'heptacom.heptaConnect.portalNodeConfiguration.%');
+        $migrateableConfiguration = $connection->fetchAllAssociative($select->getSQL(), $select->getParameters());
 
         $update = $connection->createQueryBuilder();
         $update->update('heptaconnect_portal_node')
@@ -96,17 +95,17 @@ SQL;
                     throw new \RuntimeException('Cannot read and process JSON in configuration', 1642937283, $e);
                 }
 
-                $portalNodeKey = \mb_substr($configurationKey, \mb_strlen('heptacom.heptaConnect.portalNodeConfiguration.'));
+                $portalNodeKey = \substr($configurationKey, \strlen('heptacom.heptaConnect.portalNodeConfiguration.'));
                 $portalNodeId = Id::toBinary($portalNodeKey);
 
-                if (!\is_array($json) || !\is_string($portalNodeId)) {
+                if (!\is_array($json)) {
                     throw new \RuntimeException('Cannot update configuration', 1642937284);
                 }
 
                 $value = $json['_value'] ?? null;
                 $jsonedValue = \json_encode($value, \JSON_THROW_ON_ERROR);
 
-                if ($value === null || !\is_string($jsonedValue)) {
+                if ($value === null) {
                     throw new \RuntimeException('Cannot write processed JSON in configuration', 1642937285);
                 }
 

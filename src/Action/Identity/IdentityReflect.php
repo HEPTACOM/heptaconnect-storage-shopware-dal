@@ -123,7 +123,7 @@ final class IdentityReflect implements IdentityReflectActionInterface
         foreach ($builder->iterateRows() as $mapping) {
             $portalNodeId = Id::toHex($mapping['portal_node_id']);
             $mappingNodeId = Id::toHex($mapping['mapping_node_id']);
-            $externalId = (string) $mapping['mapping_external_id'];
+            $externalId = $mapping['mapping_external_id'];
             $key = $portalNodeId . $mappingNodeId . $externalId;
 
             unset($createMappings[$key]);
@@ -161,7 +161,7 @@ final class IdentityReflect implements IdentityReflectActionInterface
         /** @var array{mapping_node_id: string, mapping_external_id: string} $mapping */
         foreach ($builder->iterateRows() as $mapping) {
             $mappingNodeId = Id::toHex($mapping['mapping_node_id']);
-            $externalId = (string) $mapping['mapping_external_id'];
+            $externalId = $mapping['mapping_external_id'];
             $reflectionMapping = null;
 
             foreach ($index[$mappingNodeId] ?? [] as $key) {
@@ -255,8 +255,8 @@ final class IdentityReflect implements IdentityReflectActionInterface
 
         $conditions = [];
 
-        foreach ($identities as $sourcePortalNodeKey => $identitiesByType) {
-            foreach ($identitiesByType as $entityType => $externalIds) {
+        foreach ($identities as $identitySourcePortalNodeId => $identitiesByType) {
+            foreach ($identitiesByType as $identityEntityType => $externalIds) {
                 $aliasSourcePortalNode = 'param_' . Uuid::uuid4()->getHex();
                 $aliasEntityType = 'param_' . Uuid::uuid4()->getHex();
                 $aliasSourceExternalIds = 'param_' . Uuid::uuid4()->getHex();
@@ -269,7 +269,7 @@ final class IdentityReflect implements IdentityReflectActionInterface
 
                 $queryBuilder->setParameter(
                     $aliasSourcePortalNode,
-                    Id::toBinary($sourcePortalNodeKey),
+                    Id::toBinary($identitySourcePortalNodeId),
                     ParameterType::BINARY
                 );
 
@@ -293,7 +293,7 @@ final class IdentityReflect implements IdentityReflectActionInterface
         $reflectionMappings = [];
 
         foreach ($queryBuilder->iterateRows() as $mapping) {
-            $sourcePortalNodeId = Id::toHex($mapping['source_portal_node_id']);
+            $sourcePortalNodeId = Id::toHex((string) $mapping['source_portal_node_id']);
             $entityType = (string) $mapping['type'];
             $sourceExternalId = (string) $mapping['source_external_id'];
             $targetExternalId = (string) $mapping['target_external_id'];
@@ -307,19 +307,22 @@ final class IdentityReflect implements IdentityReflectActionInterface
                     $sourceExternalId
                 );
 
-                if (!($reflectionMappings[$cacheKey] ?? null) instanceof PrimaryKeySharingMappingStruct) {
-                    $reflectionMappings[$cacheKey] = new PrimaryKeySharingMappingStruct(
+                $reflectionMapping = $reflectionMappings[$cacheKey] ?? null;
+
+                if (!$reflectionMapping instanceof PrimaryKeySharingMappingStruct) {
+                    $reflectionMapping = new PrimaryKeySharingMappingStruct(
                         $mappedEntity->getMapping()->getEntityType(),
                         $mappedEntity->getMapping()->getExternalId(),
                         $mappedEntity->getMapping()->getPortalNodeKey()->withoutAlias(),
                         $mappedEntity->getMapping()->getMappingNodeKey(),
                     );
 
-                    $reflectionMappings[$cacheKey]->setForeignKey($targetExternalId);
+                    $reflectionMapping->setForeignKey($targetExternalId);
+                    $reflectionMappings[$cacheKey] = $reflectionMapping;
                 }
 
                 $mappedEntity->getDatasetEntity()->setPrimaryKey($targetExternalId);
-                $reflectionMappings[$cacheKey]->addOwner($mappedEntity->getDatasetEntity());
+                $reflectionMapping->addOwner($mappedEntity->getDatasetEntity());
             }
         }
 

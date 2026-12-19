@@ -18,6 +18,12 @@ abstract class DateTime
 
     public static function fromStorage(string $string): \DateTimeInterface
     {
-        return \DateTimeImmutable::createFromFormat('Y-m-d H:i:s.v', $string);
+        $dateTime = \DateTimeImmutable::createFromFormat('Y-m-d H:i:s.v', $string);
+
+        if ($dateTime === false) {
+            throw new \InvalidArgumentException('The value is no date of the storage: ' . $string);
+        }
+
+        return $dateTime;
     }
 }

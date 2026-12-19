@@ -119,12 +119,6 @@ definitions:
                 script:
                     - bash setup-vendor.sh
                     - COMPOSER_EXTRA_ARGS=-vvv make -e cs-phpstan
-        -   step: &test-code-style-psalm
-                <<: *default-step
-                name: Psalm (Static code analysis)
-                script:
-                    - bash setup-vendor.sh
-                    - COMPOSER_EXTRA_ARGS=-vvv make -e cs-psalm
         -   step: &test-code-style-phpmd
                 <<: *default-step
                 name: PHP Mess Detector (Static code analysis)
@@ -159,8 +153,10 @@ definitions:
                 <<: *default-step
                 name: Test infection
                 script:
+                    - mysql -uroot -plet_me_in -h127.0.0.1 -e 'GRANT ALL ON *.* TO test_user@127.0.0.1 IDENTIFIED BY "let_me_in_as_well";'
+                    - mysql -utest_user -plet_me_in_as_well -h127.0.0.1 -e 'CREATE DATABASE pipelines_infection;'
                     - bash setup-vendor.sh
-                    - COMPOSER_EXTRA_ARGS=-vvv make -e infection
+                    - DATABASE_URL='mysql://root:let_me_in@127.0.0.1/pipelines_infection' XDEBUG_MODE=coverage COMPOSER_EXTRA_ARGS=-vvv make -e infection
 
 pipelines:
     branches:
@@ -190,14 +186,12 @@ pipelines:
                     -   step: *test-code-style-phpmd
                     -   step: *test-code-style-soft-require
                     -   step: *test-code-style-phpstan
-                    -   step: *test-code-style-psalm
                     -   step: *test-infection
             -   step: *composer-low-install
             -   parallel:
                     -   step: *test-code-style-phpmd
                     -   step: *test-code-style-soft-require
                     -   step: *test-code-style-phpstan
-                    -   step: *test-code-style-psalm
                     -   step: *test-infection
         '*.*.x':
             -   step: *github-keyword-gate-step
@@ -232,12 +226,10 @@ pipelines:
                 -   step: *test-code-style-phpmd
                 -   step: *test-code-style-soft-require
                 -   step: *test-code-style-phpstan
-                -   step: *test-code-style-psalm
                 -   step: *test-infection
         -   step: *composer-low-install
         -   parallel:
                 -   step: *test-code-style-phpmd
                 -   step: *test-code-style-soft-require
                 -   step: *test-code-style-phpstan
-                -   step: *test-code-style-psalm
                 -   step: *test-infection

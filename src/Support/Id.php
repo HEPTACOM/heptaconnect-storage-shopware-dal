@@ -15,7 +15,13 @@ abstract class Id
 
     public static function toBinary(string $hex): string
     {
-        return \hex2bin($hex);
+        $binary = \hex2bin($hex);
+
+        if ($binary === false) {
+            throw new \InvalidArgumentException('The value is no hexadecimal id: ' . $hex);
+        }
+
+        return $binary;
     }
 
     /**
@@ -55,7 +61,7 @@ abstract class Id
      */
     public static function toBinaryIterable(iterable $hex): iterable
     {
-        return \iterable_map([self::class, 'toBinary'], $hex);
+        return \iterable_map($hex, [self::class, 'toBinary']);
     }
 
     public static function randomHex(): string

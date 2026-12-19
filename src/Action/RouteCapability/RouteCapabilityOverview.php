@@ -69,7 +69,6 @@ final class RouteCapabilityOverview implements RouteCapabilityOverviewActionInte
             $builder->iterateRows(),
             static fn (array $row): RouteCapabilityOverviewResult => new RouteCapabilityOverviewResult(
                 (string) $row['name'],
-                /* @phpstan-ignore-next-line */
                 DateTime::fromStorage((string) $row['created_at'])
             )
         );
