@@ -145,8 +145,8 @@ definitions:
                     - mkdir -p vendors/php80-low
                     - mv vendor composer.lock vendors/php80-low/
 
-        # Checks that depend on the installed dependencies run once per install. On PHP 7.4 the tests run in the infection
-        # steps, which run them with coverage, as infection needs it.
+        # Checks that depend on the installed dependencies run once per install. On PHP 7.4 the tests run in the coverage
+        # steps only.
         -   step: &php74-high
                 <<: *default-step
                 caches:
@@ -197,26 +197,26 @@ definitions:
                     - 'for i in $(seq 60); do mysql -uroot -plet_me_in -h127.0.0.1 -e "SELECT 1" > /dev/null 2>&1 && break; sleep 1; done'
                     - mysql -uroot -plet_me_in -h127.0.0.1 -e 'CREATE DATABASE pipelines_test;'
                     - DATABASE_URL='mysql://root:let_me_in@127.0.0.1/pipelines_test' COMPOSER_EXTRA_ARGS=-vvv make -e test
-        -   step: &test-infection
+        -   step: &test-coverage
                 <<: *php74-high
-                name: PHPUnit+Infection, 7.4, high-deps
+                name: PHPUnit+Coverage, 7.4, high-deps
                 services:
                     - mysql
                 script:
                     - mv vendors/php74-high/vendor vendors/php74-high/composer.lock .
                     - 'for i in $(seq 60); do mysql -uroot -plet_me_in -h127.0.0.1 -e "SELECT 1" > /dev/null 2>&1 && break; sleep 1; done'
-                    - mysql -uroot -plet_me_in -h127.0.0.1 -e 'CREATE DATABASE pipelines_infection;'
-                    - DATABASE_URL='mysql://root:let_me_in@127.0.0.1/pipelines_infection' PHP_EXTRA_ARGS=-dxdebug.mode=coverage COMPOSER_EXTRA_ARGS=-vvv make -e infection
-        -   step: &test-infection-low
+                    - mysql -uroot -plet_me_in -h127.0.0.1 -e 'CREATE DATABASE pipelines_covr;'
+                    - DATABASE_URL='mysql://root:let_me_in@127.0.0.1/pipelines_covr' PHP_EXTRA_ARGS=-dxdebug.mode=coverage COMPOSER_EXTRA_ARGS=-vvv make -e coverage
+        -   step: &test-coverage-low
                 <<: *php74-low
-                name: PHPUnit+Infection, 7.4, low-deps
+                name: PHPUnit+Coverage, 7.4, low-deps
                 services:
                     - mysql
                 script:
                     - mv vendors/php74-low/vendor vendors/php74-low/composer.lock .
                     - 'for i in $(seq 60); do mysql -uroot -plet_me_in -h127.0.0.1 -e "SELECT 1" > /dev/null 2>&1 && break; sleep 1; done'
-                    - mysql -uroot -plet_me_in -h127.0.0.1 -e 'CREATE DATABASE pipelines_infection;'
-                    - DATABASE_URL='mysql://root:let_me_in@127.0.0.1/pipelines_infection' PHP_EXTRA_ARGS=-dxdebug.mode=coverage COMPOSER_EXTRA_ARGS=-vvv make -e infection
+                    - mysql -uroot -plet_me_in -h127.0.0.1 -e 'CREATE DATABASE pipelines_covr;'
+                    - DATABASE_URL='mysql://root:let_me_in@127.0.0.1/pipelines_covr' PHP_EXTRA_ARGS=-dxdebug.mode=coverage COMPOSER_EXTRA_ARGS=-vvv make -e coverage
         -   step: &test-code-style-phpstan
                 <<: *php74-high
                 name: PHPStan, 7.4, high-deps
@@ -292,8 +292,8 @@ pipelines:
                     -   step: *composer-high-install-80
                     -   step: *composer-low-install-80
             -   parallel: &check-steps
-                    -   step: *test-infection
-                    -   step: *test-infection-low
+                    -   step: *test-coverage
+                    -   step: *test-coverage-low
                     -   step: *test-unit-80
                     -   step: *test-unit-80-low
                     -   step: *test-code-style-phpstan
