@@ -15,6 +15,13 @@ The version numbers are structured like `GENERATION.MAJOR.MINOR.PATCH`:
 
 ### Added
 
+- Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd` as implementation of `\Heptacom\HeptaConnect\Storage\Base\Contract\Action\RouteCapability\RouteCapabilityAddActionInterface` to add capabilities to existing routes
+- Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd::ROUTE_LOOKUP_QUERY` as `d38f49b9-4748-4b77-9ca9-b15913c0cd78` to identify a query used for looking up the routes to add capabilities to
+- Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityAdd::ASSIGNMENT_LOOKUP_QUERY` as `1eda9a55-b429-470c-bac8-daadbdd0d46c` to identify a query used for looking up the capabilities the routes already have
+- Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityRemove` as implementation of `\Heptacom\HeptaConnect\Storage\Base\Contract\Action\RouteCapability\RouteCapabilityRemoveActionInterface` to remove capabilities from existing routes
+- Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityRemove::ROUTE_LOOKUP_QUERY` as `e4c90659-a76b-47fe-9954-44f7e89aadb1` to identify a query used for looking up the routes to remove capabilities from
+- Add `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\RouteCapability\RouteCapabilityRemove::DELETE_QUERY` as `a4d3ae4d-75d3-4ad8-9266-09a116f9b8d4` to identify a query used for removing capabilities from a route
+
 ### Changed
 
 ### Deprecated
@@ -22,6 +29,8 @@ The version numbers are structured like `GENERATION.MAJOR.MINOR.PATCH`:
 ### Removed
 
 ### Fixed
+
+- Fix `\Heptacom\HeptaConnect\Storage\ShopwareDal\Action\Route\RouteGet` to return no capabilities for a route without capabilities instead of an empty capability name
 
 ### Security
 
