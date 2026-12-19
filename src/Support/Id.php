@@ -55,7 +55,7 @@ abstract class Id
      */
     public static function toBinaryIterable(iterable $hex): iterable
     {
-        return \iterable_map([self::class, 'toBinary'], $hex);
+        return \iterable_map($hex, [self::class, 'toBinary']);
     }
 
     public static function randomHex(): string
